@@ -1,0 +1,264 @@
+:root {
+    --bg: #f4f6fb;
+    --card: #fff;
+    --ink: #1c2333;
+    --mut: #6b7488;
+    --pri: #4f46e5;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --bad: #dc2626;
+    --bd: #e3e7f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 15px/1.5 system-ui, Segoe UI, Arial;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 20px;
+    flex: 1;
+}
+
+header select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 0;
+    font-size: 14px;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    gap: 6px;
+    padding: 12px 24px 0;
+}
+
+nav button {
+    border: 0;
+    background: none;
+    padding: 10px 16px;
+    border-radius: 8px 8px 0 0;
+    font: inherit;
+    cursor: pointer;
+    color: var(--mut);
+}
+
+nav button.on {
+    background: var(--card);
+    color: var(--pri);
+    font-weight: 600;
+}
+
+/* MAIN CONTENT */
+main {
+    background: var(--card);
+    margin: 0 24px 24px;
+    padding: 20px;
+    border-radius: 0 12px 12px 12px;
+    box-shadow: 0 2px 10px #0001;
+    min-height: 60vh;
+}
+
+.bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+input,
+select,
+button.btn {
+    font: inherit;
+    padding: 9px 12px;
+    border: 1px solid var(--bd);
+    border-radius: 8px;
+}
+
+.btn {
+    background: var(--pri);
+    color: #fff;
+    border-color: var(--pri);
+    cursor: pointer;
+}
+
+.btn.sec {
+    background: #fff;
+    color: var(--ink);
+}
+
+.btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* ITEM GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: .15s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px #0001;
+}
+
+.cat {
+    font-size: 12px;
+    color: var(--mut);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.nm {
+    font-weight: 600;
+}
+
+/* STATUS BADGES */
+.pill {
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.available {
+    background: #dcfce7;
+    color: var(--ok);
+}
+
+.borrowed {
+    background: #fef3c7;
+    color: var(--warn);
+}
+
+.maintenance {
+    background: #e5e7eb;
+    color: #4b5563;
+}
+
+.overdue {
+    background: #fee2e2;
+    color: var(--bad);
+}
+
+.returned {
+    background: #e0e7ff;
+    color: var(--pri);
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid var(--bd);
+}
+
+th {
+    color: var(--mut);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+/* DIALOG */
+dialog {
+    border: 0;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 10px 40px #0004;
+    width: min(380px, 92vw);
+}
+
+dialog::backdrop {
+    background: #0006;
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+/* TOAST */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: #fff;
+    opacity: 0;
+    transition: .3s;
+    pointer-events: none;
+}
+
+#toast.show {
+    opacity: 1;
+}
+
+/* EMPTY STATE */
+.empty {
+    color: var(--mut);
+    text-align: center;
+    padding: 40px;
+}
+
+/* STATISTICS */
+.stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    flex: 1;
+    min-width: 120px;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.stat b {
+    font-size: 22px;
+    display: block;
+}

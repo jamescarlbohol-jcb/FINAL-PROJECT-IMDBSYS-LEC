@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Borrow</title>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <header>
+        <h1>📚 Campus Borrow</h1>
+        <label>
+            Signed in as
+            <select id="who"></select>
+        </label>
+    </header>
+
+    <nav>
+        <button data-t="catalog" class="on">Catalog</button>
+        <button data-t="mine">My Loans</button>
+        <button data-t="admin">Admin</button>
+    </nav>
+
+    <main id="view"></main>
+
+    <dialog id="dlg">
+        <h3 id="dt" style="margin-top:0"></h3>
+        <p id="dp"></p>
+
+        <label>
+            Borrow for
+            <select id="days">
+                <option value="1">1 day</option>
+                <option value="3" selected>3 days</option>
+                <option value="7">7 days</option>
+                <option value="14">14 days</option>
+            </select>
+        </label>
+
+        <div class="dialog-actions">
+            <button class="btn sec" onclick="dlg.close()">Cancel</button>
+            <button class="btn" id="ok">Confirm</button>
+        </div>
+    </dialog>
+
+    <div id="toast"></div>
+
+    <script src="index.js"></script>
+</body>
+</html>
